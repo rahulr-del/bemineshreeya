@@ -90,7 +90,7 @@
       // Celebrate — show a heartfelt message and confetti
       modal.innerHTML = `
         <h2>She said YES! 💍</h2>
-        <p>You're officially the luckiest person alive. Tell her you love her from me too ❤️</p>
+        <p> i'm officially the luckiest person alive. i loveeeeee you more than infinity ❤️</p>
         <div style="margin-top:8px"><button id=closeCelebrate class='btn-yes'>Close</button></div>
       `;
       startConfetti();
@@ -98,22 +98,22 @@
     });
 
     noBtn.addEventListener('click', ()=>{
-      tries += 1;
-      updateTries();
+  tries += 1;
+  updateTries();
 
-      // increase modal size each time 'No' is clicked
-      // scale grows by 1 + tries*0.18 but capped to fit viewport
-      const scale = 1 + Math.min(tries * 0.18, 2.0); // caps at 3x
-      modal.style.transform = `scale(${scale})`;
+  const scale = 1 + tries * 0.18;
 
-      // make modal text change playfully
-      const title = document.getElementById('qTitle');
-      const text = document.getElementById('qText');
-      if(title && text){
-        title.textContent = tries === 1 ? 'Are you sure?' : `Still no? (try ${tries})`;
-        text.textContent = tries < 3 ? 'I promise to make you smile every day.' : 'I will literally sing your favorite song every morning.';
-      }
+  modal.style.transform = `scale(${scale})`; // <-- THIS is the important fix
 
+  const title = document.getElementById('qTitle');
+  const text = document.getElementById('qText');
+
+  if(title && text){
+    title.textContent = tries === 1 ? 'Are you sure?' : `Still no? (${tries})`;
+    text.textContent = tries < 3 
+      ? 'I will make you smile every day 💕' 
+      : 'I will literally bring chocolates, food & hugs.';
+  }
       // subtle shake to attract attention
       modal.style.transition = 'transform 300ms cubic-bezier(.2,.9,.23,1)';
       modal.animate([{ transform: `scale(${scale}) translateX(-8px)` }, { transform: `scale(${scale}) translateX(8px)` }, { transform: `scale(${scale}) translateX(0)` }], { duration: 420, easing: 'ease-out' });
@@ -169,3 +169,4 @@
   </script>
 </body>
 </html>
+
